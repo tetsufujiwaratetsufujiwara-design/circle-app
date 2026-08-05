@@ -38,6 +38,16 @@ export default function AdminHomeScreen({ navigation }) {
     return map;
   }, [events]);
 
+  // react-native-calendarsはmarkedDatesの変化を検知して初めて日付セルを再描画するため、
+  // dayComponentの中身だけを変えても更新されないことがある。ダミーの印として渡しておく。
+  const markedDates = useMemo(() => {
+    const marks = {};
+    Object.keys(eventsByDate).forEach((date) => {
+      marks[date] = { marked: true };
+    });
+    return marks;
+  }, [eventsByDate]);
+
   const handleDayPress = (day) => {
     const dateStr = day.dateString;
     setSelectedDate(dateStr);
@@ -60,6 +70,7 @@ export default function AdminHomeScreen({ navigation }) {
     <View style={styles.container}>
       <Calendar
         onDayPress={handleDayPress}
+        markedDates={markedDates}
         dayComponent={({ date, state }) => {
           const dayEvents = eventsByDate[date.dateString] || [];
           return (
@@ -94,6 +105,7 @@ export default function AdminHomeScreen({ navigation }) {
         visible={dayModalVisible}
         date={selectedDate}
         events={eventsByDate[selectedDate] || []}
+        userId={user?.id}
         onClose={() => setDayModalVisible(false)}
         onAddAnother={handleAddAnother}
         onViewDetail={(eventId) => {

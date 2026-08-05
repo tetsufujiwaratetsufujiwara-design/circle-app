@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, FlatList, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert } from "react-native";
 import { getCircle, getCircleMembers, updateUserRole } from "../services/firestoreService";
 import useUserStore from "../store/useUserStore";
 
@@ -18,10 +18,31 @@ export default function MemberManagementScreen() {
     loadMembers();
   }, [user]);
 
-  const toggleRole = async (member) => {
+  const adminCount = members.filter((m) => m.role === "admin").length;
+
+  const handleToggleRole = (member) => {
     const newRole = member.role === "admin" ? "member" : "admin";
-    await updateUserRole(member.id, newRole);
-    loadMembers();
+
+    // 管理者が自分1人だけの場合、誤って降格しないように防止する
+    if (member.role === "admin" && adminCount <= 1) {
+      Alert.alert("変更できません", "管理者が最低1人は必要です。先に他のメンバーを管理者にしてください");
+      return;
+    }
+
+    Alert.alert(
+      "権限の変更",
+      `${member.name}さんを「${newRole === "admin" ? "管理者" : "メンバー"}」に変更しますか？`,
+      [
+        { text: "キャンセル", style: "cancel" },
+        {
+          text: "変更する",
+          onPress: async () => {
+            await updateUserRole(member.id, newRole);
+            loadMembers();
+          },
+        },
+      ]
+    );
   };
 
   return (
@@ -39,10 +60,15 @@ export default function MemberManagementScreen() {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <View style={styles.memberRow}>
-            <Text style={styles.memberName}>{item.name}</Text>
-            <TouchableOpacity onPress={() => toggleRole(item)}>
+            <View>
+              <Text style={styles.memberName}>{item.name}</Text>
               <Text style={item.role === "admin" ? styles.adminBadge : styles.memberBadge}>
                 {item.role === "admin" ? "管理者" : "メンバー"}
+              </Text>
+            </View>
+            <TouchableOpacity style={styles.changeButton} onPress={() => handleToggleRole(item)}>
+              <Text style={styles.changeButtonText}>
+                {item.role === "admin" ? "メンバーにする" : "管理者にする"}
               </Text>
             </TouchableOpacity>
           </View>
@@ -59,7 +85,9 @@ const styles = StyleSheet.create({
   codeValue: { fontSize: 16, fontWeight: "600", letterSpacing: 2 },
   sectionLabel: { fontSize: 13, color: "#666", marginBottom: 8 },
   memberRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: 10, borderBottomWidth: 0.5, borderBottomColor: "#eee" },
-  memberName: { fontSize: 13 },
-  adminBadge: { fontSize: 11, color: "#185FA5", backgroundColor: "#E6F1FB", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, overflow: "hidden" },
-  memberBadge: { fontSize: 11, color: "#666", backgroundColor: "#eee", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, overflow: "hidden" },
+  memberName: { fontSize: 13, marginBottom: 4 },
+  adminBadge: { fontSize: 11, color: "#185FA5", backgroundColor: "#E6F1FB", paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, overflow: "hidden", alignSelf: "flex-start" },
+  memberBadge: { fontSize: 11, color: "#666", backgroundColor: "#eee", paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, overflow: "hidden", alignSelf: "flex-start" },
+  changeButton: { borderWidth: 1, borderColor: "#378ADD", borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6 },
+  changeButtonText: { fontSize: 11, color: "#378ADD", fontWeight: "600" },
 });

@@ -38,6 +38,14 @@ export default function MemberHomeScreen({ navigation }) {
 
   const selectedDayEvents = selectedDate ? eventsByDate[selectedDate] || [] : [];
 
+  const markedDates = useMemo(() => {
+    const marks = {};
+    Object.keys(eventsByDate).forEach((date) => {
+      marks[date] = { marked: true };
+    });
+    return marks;
+  }, [eventsByDate]);
+
   useEffect(() => {
     if (!user || selectedDayEvents.length === 0) return;
     (async () => {
@@ -58,6 +66,7 @@ export default function MemberHomeScreen({ navigation }) {
     <View style={styles.container}>
       <Calendar
         onDayPress={(day) => setSelectedDate(day.dateString)}
+        markedDates={markedDates}
         dayComponent={({ date, state }) => {
           const dayEvents = eventsByDate[date.dateString] || [];
           const isSelected = date.dateString === selectedDate;

@@ -8,13 +8,12 @@ import { initializeAuth, getReactNativePersistence, getAuth } from "firebase/aut
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCKfil5PhQig7eFN-27PQXBFro7UTOqgWo",
-  authDomain: "circle-app-ff8a8.firebaseapp.com",
-  projectId: "circle-app-ff8a8",
-  storageBucket: "circle-app-ff8a8.firebasestorage.app",
-  messagingSenderId: "583748379730",
-  appId: "1:583748379730:web:4db6b38584b18d22a66b8b",
-  measurementId: "G-8RLLTZPPFH"
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID",
 };
 
 // 二重初期化を防ぐ

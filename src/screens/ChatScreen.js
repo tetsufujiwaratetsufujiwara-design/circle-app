@@ -31,6 +31,13 @@ export default function ChatScreen() {
   };
 
   const renderMessage = ({ item }) => {
+    if (item.isSystem || item.senderId === "system") {
+      return (
+        <View style={styles.systemRow}>
+          <Text style={styles.systemText}>{item.text}</Text>
+        </View>
+      );
+    }
     const isMine = item.senderId === user.id;
     return (
       <View style={[styles.messageRow, isMine && styles.messageRowMine]}>
@@ -79,6 +86,16 @@ const styles = StyleSheet.create({
   bubbleMine: { backgroundColor: "#E6F1FB" },
   bubbleText: { fontSize: 13 },
   bubbleTextMine: { fontSize: 13, color: "#185FA5" },
+  systemRow: { alignItems: "center", marginVertical: 6 },
+  systemText: {
+    fontSize: 11,
+    color: "#946A0F",
+    backgroundColor: "#FCF1DE",
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 12,
+    textAlign: "center",
+  },
   inputRow: {
     flexDirection: "row",
     alignItems: "center",
