@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "サークル出欠管理",
+    "slug": "circle-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.yourname.circleapp"
+    },
+    "android": {
+      "package": "com.yourname.circleapp"
+    },
+    "plugins": ["expo-notifications"]
+  }
+}
