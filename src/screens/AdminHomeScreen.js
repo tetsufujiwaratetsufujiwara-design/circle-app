@@ -68,26 +68,37 @@ export default function AdminHomeScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <Calendar
-        onDayPress={handleDayPress}
-        markedDates={markedDates}
-        dayComponent={({ date, state }) => {
-          const dayEvents = eventsByDate[date.dateString] || [];
-          return (
-            <TouchableOpacity style={styles.dayCell} onPress={() => handleDayPress(date)}>
-              <Text style={[styles.dayNumber, state === "disabled" && styles.dayNumberDisabled]}>
-                {date.day}
-              </Text>
-              {dayEvents.slice(0, 1).map((ev) => (
-                <Text key={ev.id} numberOfLines={1} style={styles.dayEventTitle}>
-                  {ev.title}
+      <View style={styles.calendarBox}>
+        <Calendar
+          onDayPress={handleDayPress}
+          markedDates={markedDates}
+          firstDay={0}
+          theme={{
+            textMonthFontSize: 20,
+            textMonthFontWeight: "700",
+            monthTextColor: "#222",
+            textDayHeaderFontSize: 13,
+          }}
+          dayComponent={({ date, state }) => {
+            const dayEvents = eventsByDate[date.dateString] || [];
+            return (
+              <TouchableOpacity style={styles.dayCell} onPress={() => handleDayPress(date)}>
+                <Text style={[styles.dayNumber, state === "disabled" && styles.dayNumberDisabled]}>
+                  {date.day}
                 </Text>
-              ))}
-              {dayEvents.length > 1 && <Text style={styles.dayEventMore}>+{dayEvents.length - 1}</Text>}
-            </TouchableOpacity>
-          );
-        }}
-      />
+                {dayEvents.slice(0, 1).map((ev) => (
+                  <View key={ev.id} style={styles.dayEventBadge}>
+                    <Text numberOfLines={2} style={styles.dayEventBadgeText}>
+                      {ev.title}
+                    </Text>
+                  </View>
+                ))}
+                {dayEvents.length > 1 && <Text style={styles.dayEventMore}>+{dayEvents.length - 1}</Text>}
+              </TouchableOpacity>
+            );
+          }}
+        />
+      </View>
 
       <Text style={styles.hint}>カレンダーの日付をタップしてイベントを作成・確認できます</Text>
 
@@ -119,18 +130,20 @@ export default function AdminHomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#fff" },
+  calendarBox: { borderWidth: 1, borderColor: "#ddd", borderRadius: 12, margin: 12, overflow: "hidden" },
   hint: { fontSize: 12, color: "#999", textAlign: "center", padding: 12 },
-  dayCell: { alignItems: "center", justifyContent: "flex-start", paddingTop: 4, width: 44, height: 54 },
-  dayNumber: { fontSize: 13 },
+  dayCell: { alignItems: "center", justifyContent: "flex-start", paddingTop: 2, width: 44, height: 74 },
+  dayNumber: { fontSize: 16 },
   dayNumberDisabled: { color: "#ccc" },
-  dayEventTitle: {
-    fontSize: 9,
-    color: "#378ADD",
+  dayEventBadge: {
+    width: 40,
+    height: 40,
+    borderRadius: 6,
     backgroundColor: "#E6F1FB",
-    borderRadius: 4,
-    paddingHorizontal: 3,
+    alignItems: "center",
+    justifyContent: "center",
     marginTop: 2,
-    maxWidth: 42,
   },
+  dayEventBadgeText: { fontSize: 9, color: "#378ADD", textAlign: "center" },
   dayEventMore: { fontSize: 9, color: "#999", marginTop: 1 },
 });

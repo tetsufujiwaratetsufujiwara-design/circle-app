@@ -1,6 +1,7 @@
 import React from "react";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import "./src/config/calendarLocale";
 import RootNavigator from "./src/navigation/RootNavigator";
 
 export default function App() {

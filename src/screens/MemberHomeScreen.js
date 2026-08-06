@@ -64,30 +64,40 @@ export default function MemberHomeScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <Calendar
-        onDayPress={(day) => setSelectedDate(day.dateString)}
-        markedDates={markedDates}
-        dayComponent={({ date, state }) => {
-          const dayEvents = eventsByDate[date.dateString] || [];
-          const isSelected = date.dateString === selectedDate;
-          return (
-            <TouchableOpacity
-              style={[styles.dayCell, isSelected && styles.dayCellSelected]}
-              onPress={() => setSelectedDate(date.dateString)}
-            >
-              <Text style={[styles.dayNumber, state === "disabled" && styles.dayNumberDisabled]}>
-                {date.day}
-              </Text>
-              {dayEvents.slice(0, 1).map((ev) => (
-                <Text key={ev.id} numberOfLines={1} style={styles.dayEventTitle}>
-                  {ev.title}
+      <View style={styles.calendarBox}>
+        <Calendar
+          onDayPress={(day) => setSelectedDate(day.dateString)}
+          markedDates={markedDates}
+          theme={{
+            textMonthFontSize: 20,
+            textMonthFontWeight: "700",
+            monthTextColor: "#222",
+            textDayHeaderFontSize: 13,
+          }}
+          dayComponent={({ date, state }) => {
+            const dayEvents = eventsByDate[date.dateString] || [];
+            const isSelected = date.dateString === selectedDate;
+            return (
+              <TouchableOpacity
+                style={[styles.dayCell, isSelected && styles.dayCellSelected]}
+                onPress={() => setSelectedDate(date.dateString)}
+              >
+                <Text style={[styles.dayNumber, state === "disabled" && styles.dayNumberDisabled]}>
+                  {date.day}
                 </Text>
-              ))}
-              {dayEvents.length > 1 && <Text style={styles.dayEventMore}>+{dayEvents.length - 1}</Text>}
-            </TouchableOpacity>
-          );
-        }}
-      />
+                {dayEvents.slice(0, 1).map((ev) => (
+                  <View key={ev.id} style={styles.dayEventBadge}>
+                    <Text numberOfLines={2} style={styles.dayEventBadgeText}>
+                      {ev.title}
+                    </Text>
+                  </View>
+                ))}
+                {dayEvents.length > 1 && <Text style={styles.dayEventMore}>+{dayEvents.length - 1}</Text>}
+              </TouchableOpacity>
+            );
+          }}
+        />
+      </View>
 
       <ScrollView style={styles.panel} contentContainerStyle={{ padding: 16 }}>
         {!selectedDate && (
@@ -140,21 +150,23 @@ export default function MemberHomeScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#fff" },
+  calendarBox: { borderWidth: 1, borderColor: "#ddd", borderRadius: 12, margin: 12, overflow: "hidden" },
   panel: { flex: 1, borderTopWidth: 0.5, borderTopColor: "#eee" },
   emptyText: { fontSize: 12, color: "#999", textAlign: "center", paddingVertical: 24 },
-  dayCell: { alignItems: "center", justifyContent: "flex-start", paddingTop: 4, width: 44, height: 54, borderRadius: 8 },
+  dayCell: { alignItems: "center", justifyContent: "flex-start", paddingTop: 2, width: 44, height: 74, borderRadius: 8 },
   dayCellSelected: { backgroundColor: "#E6F1FB" },
-  dayNumber: { fontSize: 13 },
+  dayNumber: { fontSize: 16 },
   dayNumberDisabled: { color: "#ccc" },
-  dayEventTitle: {
-    fontSize: 9,
-    color: "#378ADD",
+  dayEventBadge: {
+    width: 40,
+    height: 40,
+    borderRadius: 6,
     backgroundColor: "#E6F1FB",
-    borderRadius: 4,
-    paddingHorizontal: 3,
+    alignItems: "center",
+    justifyContent: "center",
     marginTop: 2,
-    maxWidth: 42,
   },
+  dayEventBadgeText: { fontSize: 9, color: "#378ADD", textAlign: "center" },
   dayEventMore: { fontSize: 9, color: "#999", marginTop: 1 },
   eventCard: { backgroundColor: "#f5f5f4", borderRadius: 12, padding: 14, marginBottom: 12 },
   eventTitle: { fontSize: 15, fontWeight: "600" },

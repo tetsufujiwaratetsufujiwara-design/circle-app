@@ -163,6 +163,18 @@ export async function getAttendanceStatus(eventId, userId) {
   return snap.exists() ? snap.data().status : null;
 }
 
+// イベントの出欠集計（出席/欠席/遅刻の人数）を1回だけ取得（モーダルでの簡易表示に使用）
+export async function getAttendanceCounts(eventId) {
+  const q = query(collection(db, "attendances"), where("eventId", "==", eventId));
+  const snapshot = await getDocs(q);
+  const counts = { attending: 0, absent: 0, late: 0 };
+  snapshot.forEach((docSnap) => {
+    const status = docSnap.data().status;
+    if (counts[status] !== undefined) counts[status] += 1;
+  });
+  return counts;
+}
+
 // ドキュメントIDは `${eventId}_${userId}` に固定し、1人1イベント1レコードにする
 export async function setAttendance(eventId, userId, status, comment = "") {
   const attendanceId = `${eventId}_${userId}`;

@@ -53,8 +53,8 @@ export default function OptionPickerField({
       </TouchableOpacity>
 
       <Modal visible={visible} transparent animationType="fade" onRequestClose={() => setVisible(false)}>
-        <View style={styles.overlay}>
-          <View style={styles.sheet}>
+        <TouchableOpacity style={styles.overlay} activeOpacity={1} onPress={() => setVisible(false)}>
+          <TouchableOpacity activeOpacity={1} style={styles.sheet} onPress={() => {}}>
             <Text style={styles.sheetTitle}>{label || "選択してください"}</Text>
 
             <FlatList
@@ -91,8 +91,8 @@ export default function OptionPickerField({
             <TouchableOpacity style={styles.closeButton} onPress={() => setVisible(false)}>
               <Text style={styles.closeButtonText}>閉じる</Text>
             </TouchableOpacity>
-          </View>
-        </View>
+          </TouchableOpacity>
+        </TouchableOpacity>
       </Modal>
     </View>
   );
