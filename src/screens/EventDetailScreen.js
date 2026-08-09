@@ -89,8 +89,49 @@ export default function EventDetailScreen({ route }) {
         </View>
       </View>
 
-      {attendances.map((a) => (
+      {attendances.filter((a) => a.status === "attending").length > 0 && (
+        <Text style={{fontSize: 13, color: STATUS_COLOR["attending"], marginBottom: 8, marginTop: 8 }}>出席者</Text>
+      )}
+      {attendances
+      .filter((a) => a.status === "attending")
+      .map((a) => (
         <View key={a.userId} style={styles.memberRow}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>{nameOf(a.userId)?.[1] || "?"}</Text>
+          </View>
+          <Text style={styles.memberName}>{nameOf(a.userId)}</Text>
+          <Text style={{ fontSize: 13, color: STATUS_COLOR[a.status] || "#666" }}>
+            {STATUS_LABEL[a.status] || a.status}
+          </Text>
+        </View>
+      ))}
+      {attendances.filter((a) => a.status === "absent").length > 0 && (
+        <Text style={{fontSize: 13, color: STATUS_COLOR["absent"], marginBottom: 8, marginTop: 8 }}>欠席者</Text>
+      )}
+      {attendances
+      .filter((a) => a.status === "absent")
+      .map((a) => (
+        <View key={a.userId} style={styles.memberRow}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>{nameOf(a.userId)?.[1] || "?"}</Text>
+          </View>
+          <Text style={styles.memberName}>{nameOf(a.userId)}</Text>
+          <Text style={{ fontSize: 13, color: STATUS_COLOR[a.status] || "#666" }}>
+            {STATUS_LABEL[a.status] || a.status}
+          </Text>
+        </View>
+      ))}
+
+      {attendances.filter((a) => a.status === "late").length > 0 && (
+        <Text style={{fontSize: 13, color: STATUS_COLOR["late"], marginBottom: 8, marginTop: 8 }}>遅刻者</Text>
+      )}
+      {attendances
+      .filter((a) => a.status === "late")
+      .map((a) => (
+        <View key={a.userId} style={styles.memberRow}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>{nameOf(a.userId)?.[1] || "?"}</Text>
+          </View>
           <Text style={styles.memberName}>{nameOf(a.userId)}</Text>
           <Text style={{ fontSize: 13, color: STATUS_COLOR[a.status] || "#666" }}>
             {STATUS_LABEL[a.status] || a.status}
@@ -117,4 +158,6 @@ const styles = StyleSheet.create({
   countLabel: { fontSize: 10, color: "#666" },
   memberRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 8, borderBottomWidth: 0.5, borderBottomColor: "#eee" },
   memberName: { fontSize: 13 },
+  avatar: { width: 40, height: 40, borderRadius: 28, backgroundColor: "#ffb6c1", alignItems: "center", justifyContent: "center", marginBottom: 8 },
+  avatarText: { fontSize: 15, fontWeight: "600", color: "#000000" },
 });

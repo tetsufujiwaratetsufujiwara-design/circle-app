@@ -8,7 +8,7 @@ const colorFor = (status) =>
 const bgFor = (status) =>
   status === "attending" ? "#EAF3DE" : status === "absent" ? "#FCEBEB" : "#FCF1DE";
 
-export default function DayEventsModal({ visible, date, events, userId, onClose, onAddAnother, onViewDetail }) {
+export default function DayEventsModal({ visible, date, events, userId, isAdmin, onClose, onAddAnother, onViewDetail, onEdit }) {
   const [statusMap, setStatusMap] = useState({});
   const [countsMap, setCountsMap] = useState({});
 

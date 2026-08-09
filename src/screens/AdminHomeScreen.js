@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#fff" },
   calendarBox: { borderWidth: 1, borderColor: "#ddd", borderRadius: 12, margin: 12, overflow: "hidden" },
   hint: { fontSize: 12, color: "#999", textAlign: "center", padding: 12 },
-  dayCell: { alignItems: "center", justifyContent: "flex-start", paddingTop: 2, width: 44, height: 74 },
+  dayCell: { alignItems: "center", justifyContent: "flex-start", paddingTop: 1, width: 44, height: 62 },
   dayNumber: { fontSize: 16 },
   dayNumberDisabled: { color: "#ccc" },
   dayEventBadge: {
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#E6F1FB",
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 2,
+    marginTop: 1,
   },
   dayEventBadgeText: { fontSize: 9, color: "#378ADD", textAlign: "center" },
   dayEventMore: { fontSize: 9, color: "#999", marginTop: 1 },
